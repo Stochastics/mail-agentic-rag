@@ -1,6 +1,70 @@
-# Local Gmail archive
+# mail-agentic-rag
 
-The program downloads Gmail using read-only access and stores the original messages on disk. It classifies mail with a local or OpenAI model and searches the archive locally. It requires Python 3.11 or newer on macOS or Linux.
+A local, private search system for your Gmail and its attachments. It downloads original messages, indexes them for exact and meaning-based search, and lets an AI agent look things up through read-only tools.
+
+**Start here:** [Engineering Guide](docs/ENGINEERING_GUIDE.md) explains how each piece works and why. [Retrieval results](eval/RESULTS.md) has the full benchmark.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    G[Gmail API<br/>read-only] --> O[Original .eml files<br/>and attachments]
+    D[documents/ folder] --> X
+    O --> X[Text extraction]
+    X --> F[(SQLite FTS5<br/>keywords)]
+    X --> E[Ollama embeddings<br/>256 numbers per chunk]
+    E --> V[(SQLite vectors)]
+    F --> R[Reciprocal Rank Fusion]
+    V --> R
+    R --> W[Browser UI]
+    R --> M[MCP server<br/>read-only]
+    M --> A[AI agent]
+```
+
+- **Resumable:** SHA-256 hashes identify changed content, and work is saved in batches, so a rerun processes only what is new.
+- **Small vectors:** embeddings use 256 dimensions instead of the model's full 1,024, which takes a quarter of the space.
+- **Read-only agent access:** the MCP server opens SQLite with `mode=ro` and `PRAGMA query_only = ON`.
+- **Separate credentials:** archiving uses a read-only Gmail token. The optional cleanup commands use a different token.
+
+## Retrieval results
+
+40 fictional queries over 498 fictional emails, run through the production search code.
+
+| System | Recall@5 | MRR | nDCG@10 |
+| --- | --- | --- | --- |
+| BM25 with OR fallback | 0.650 | 0.545 | 0.568 |
+| Dense, 256 dimensions | 0.863 | 0.831 | 0.830 |
+| Dense, 1,024 dimensions | 0.850 | 0.809 | 0.821 |
+| Hybrid RRF, current default | 0.750 | 0.738 | 0.761 |
+| Hybrid RRF without OR fallback, experimental | **0.912** | **0.900** | **0.894** |
+
+The current hybrid mode trails dense search because its OR fallback matches common words such as "the" and "my". Removing the fallback fixed that here. The change still needs a fresh query set, because this one was used to find it.
+
+```sh
+python -m eval.run   # about one minute, needs Ollama
+```
+
+## Connect an agent
+
+Add the server to your MCP client, using absolute paths:
+
+```json
+{
+  "mcpServers": {
+    "email-archive": {
+      "command": "/path/to/email-archive/.venv/bin/python",
+      "args": ["-m", "email_archive.mcp_server", "/path/to/email-archive"],
+      "cwd": "/path/to/email-archive"
+    }
+  }
+}
+```
+
+The tools are `search_emails`, `read_email`, `read_thread`, `search_documents`, `read_document` and `archive_stats`. If the agent uses a cloud model, any mail it reads is sent to that provider. Email text is also untrusted input, so avoid giving the same agent tools that can send messages or change files unattended.
+
+# Setup and use
+
+Requires Python 3.11 or newer on macOS or Linux.
 
 ## 1. Set up read-only Gmail access
 
@@ -97,9 +161,12 @@ Semantic search uses local Ollama embeddings with either classification provider
 ```sh
 ollama pull qwen3-embedding:0.6b
 python -m email_archive index --semantic
+python -m email_archive index-docs --semantic
 ```
 
-Leave Ollama running and choose **Semantic** in the search form. Open **Junk candidates** to review model suggestions.
+`index-docs` covers PDF, Markdown and text attachments, plus files you place in `documents/`. Image-only PDFs are flagged but not read, because OCR is not built yet.
+
+Leave Ollama running and choose **Semantic** or **Hybrid** in the search form. Open **Junk candidates** to review model suggestions.
 
 ## 4. Verify a second copy
 
@@ -114,7 +181,9 @@ python -m email_archive verify-backup "$backup"
 
 The backup check verifies that the copy is independent and contains matching manifests, message records, and readable originals and attachments. Check `manifests/backup-verification.json` for the result. Copy `review/` to preserve your priorities, chosen taxonomy, and sample report. You can also copy `categories/` to preserve the folder views.
 
-Gmail deletion is a separate future step. It requires a current verified export, a checked second backup, and your explicit approval of the exact Gmail IDs. The OAuth scope used here is read-only.
+### Clean up Gmail (optional)
+
+`python -m email_archive wipe` lists what it would remove and changes nothing until you add `--execute`. It moves mail to Trash by default, keeps the last 14 days, and skips messages missing from the archive database. It does not recheck the original files or your backup, so run `verify` and `verify-backup` first. `--mode delete` is permanent. `python -m email_archive restore` can import archived messages back into Gmail.
 
 ### Back up to S3
 

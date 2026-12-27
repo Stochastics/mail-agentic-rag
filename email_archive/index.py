@@ -8,6 +8,11 @@ import re
 import struct
 from itertools import groupby
 
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
 from .content import read_content
 from .models import EMBED_DIMENSIONS
 from .storage import ArchiveError, json_text, setting, set_setting
@@ -39,6 +44,9 @@ CREATE TABLE IF NOT EXISTS embedded (
 VECTOR_FORMAT = struct.Struct(f"<{EMBED_DIMENSIONS}f")
 DOT = getattr(math, "sumprod", lambda a, b: sum(x * y for x, y in zip(a, b)))
 RESULT_LIMIT = 50
+HYBRID_CANDIDATES = 150
+RRF_K = 60
+_VECTOR_CACHE = {}
 
 
 def setup(db):
@@ -134,6 +142,131 @@ COALESCE(r.disposition, c.disposition) AS disposition, c.confidence
 """
 
 
+def _db_cache_key(db, config):
+    db_file = db.execute("PRAGMA database_list").fetchone()[2] or f":memory:{id(db)}"
+    count, max_id = db.execute("SELECT COUNT(*), MAX(id) FROM embedded").fetchone()
+    return db_file, (config.get("digest"), config.get("model"), count, max_id)
+
+
+def _load_vector_matrix(db, config):
+    db_file, version = _db_cache_key(db, config)
+    cached = _VECTOR_CACHE.get(db_file)
+    if cached and cached[0] == version:
+        return cached[1], cached[2]
+    rows = db.execute("""
+        SELECT e.id, e.vector FROM embeddings e
+        JOIN embedded v ON v.id = e.id
+        JOIN messages m ON m.id = e.id AND m.sha256 = v.sha256
+        ORDER BY e.id, e.chunk
+    """).fetchall()
+    if not rows:
+        ids, matrix = [], np.empty((0, EMBED_DIMENSIONS), dtype=np.float32)
+    else:
+        ids = [row[0] for row in rows]
+        matrix = np.frombuffer(b"".join(row[1] for row in rows), dtype="<f4").reshape(len(rows), EMBED_DIMENSIONS)
+    _VECTOR_CACHE[db_file] = (version, ids, matrix)
+    return ids, matrix
+
+
+def _semantic_rank(db, text, where, args, ollama, limit=RESULT_LIMIT):
+    config = setting(db, "embedding")
+    if not config:
+        raise ArchiveError("Run index --semantic to build the semantic index.")
+    if ollama.model_digest(config["model"]) != config["digest"]:
+        raise ArchiveError("The embedding model changed. Run index --semantic to rebuild.")
+    query = "Instruct: Retrieve email passages relevant to the query\nQuery: " + text
+    vector = ollama.embed(config["model"], [query])[0]
+
+    if np is not None:
+        if where:
+            allowed = {
+                row[0] for row in db.execute(f"SELECT m.id {BASE_QUERY} {where}", args)
+            }
+            if not allowed:
+                return []
+        else:
+            allowed = None
+        ids, matrix = _load_vector_matrix(db, config)
+        if not len(ids):
+            return []
+        qvec = np.asarray(vector, dtype=np.float32)
+        chunk_scores = (matrix @ qvec).tolist()
+        best = {}
+        if allowed is None:
+            for mid, score in zip(ids, chunk_scores):
+                prev = best.get(mid)
+                if prev is None or score > prev:
+                    best[mid] = score
+        else:
+            for mid, score in zip(ids, chunk_scores):
+                if mid in allowed:
+                    prev = best.get(mid)
+                    if prev is None or score > prev:
+                        best[mid] = score
+        return heapq.nlargest(limit, ((score, mid) for mid, score in best.items()))
+
+    candidates = db.execute(f"""
+        SELECT e.id, e.vector {BASE_QUERY} JOIN embeddings e ON e.id = m.id
+        JOIN embedded v ON v.id = m.id AND v.sha256 = m.sha256
+        {where} ORDER BY e.id, e.chunk
+    """, args)
+    scores = ((max(DOT(vector, VECTOR_FORMAT.unpack(row["vector"])) for row in chunks), mid)
+              for mid, chunks in groupby(candidates, key=lambda row: row["id"]))
+    return heapq.nlargest(limit, scores)
+
+
+def _keyword_rank(db, text, where, args, limit=HYBRID_CANDIDATES, relax_or=False):
+    terms = re.findall(r"[^\W_]+", text, flags=re.UNICODE)[:30]
+    if not terms:
+        return []
+    extra = "AND" if where else "WHERE"
+    sql = f"""SELECT m.id FROM email_fts
+        JOIN messages m ON m.id = email_fts.id LEFT JOIN text_index t ON t.id = m.id
+        LEFT JOIN classification c ON c.id = m.id LEFT JOIN human_review r ON r.id = m.id
+        {where} {extra} email_fts MATCH ? ORDER BY bm25(email_fts), m.id LIMIT ?"""
+    match_and = " AND ".join(f'"{term}"' for term in terms)
+    ids = [row[0] for row in db.execute(sql, (*args, match_and, limit))]
+    if relax_or and len(terms) > 1 and len(ids) < 5:
+        match_or = " OR ".join(f'"{term}"' for term in terms)
+        seen = set(ids)
+        for row in db.execute(sql, (*args, match_or, limit)):
+            if row[0] not in seen:
+                seen.add(row[0])
+                ids.append(row[0])
+                if len(ids) >= limit:
+                    break
+    return ids
+
+
+def reciprocal_rank_fusion(bm25_ids, semantic_ranked, k=RRF_K, limit=RESULT_LIMIT):
+    """Combine BM25 and dense vector rankings using Reciprocal Rank Fusion."""
+    scores = {}
+    bm25_ranks = {}
+    sem_ranks = {}
+    sem_sims = {}
+
+    for rank, mid in enumerate(bm25_ids, start=1):
+        bm25_ranks[mid] = rank
+        scores[mid] = scores.get(mid, 0.0) + 1.0 / (k + rank)
+
+    for rank, (sim, mid) in enumerate(semantic_ranked, start=1):
+        sem_ranks[mid] = rank
+        sem_sims[mid] = float(sim)
+        scores[mid] = scores.get(mid, 0.0) + 1.0 / (k + rank)
+
+    ranked = sorted(scores.items(), key=lambda item: (-item[1], item[0]))[:limit]
+    return [
+        {
+            "id": mid,
+            "rrf_score": score,
+            "bm25_rank": bm25_ranks.get(mid),
+            "semantic_rank": sem_ranks.get(mid),
+            "similarity": sem_sims.get(mid),
+        }
+        for mid, score in ranked
+    ]
+
+
 def search(db, filters, ollama=None):
     text = filters.get("q", "").strip()
     clauses, args = [], []
@@ -153,24 +286,29 @@ def search(db, filters, ollama=None):
     if filters.get("unreviewed") == "1":
         clauses.append("r.id IS NULL")
     where = "WHERE " + " AND ".join(clauses) if clauses else ""
-    if text and filters.get("mode") == "semantic":
-        config = setting(db, "embedding")
-        if not config:
-            raise ArchiveError("Run index --semantic to build the semantic index.")
-        if ollama.model_digest(config["model"]) != config["digest"]:
-            raise ArchiveError("The embedding model changed. Run index --semantic to rebuild.")
-        query = "Instruct: Retrieve email passages relevant to the query\nQuery: " + text
-        vector = ollama.embed(config["model"], [query])[0]
-        candidates = db.execute(f"""
-            SELECT e.id, e.vector {BASE_QUERY} JOIN embeddings e ON e.id = m.id
-            JOIN embedded v ON v.id = m.id AND v.sha256 = m.sha256
-            {where} ORDER BY e.id, e.chunk
-        """, args)
-        scores = ((max(DOT(vector, VECTOR_FORMAT.unpack(row["vector"])) for row in chunks), mid)
-                  for mid, chunks in groupby(candidates, key=lambda row: row["id"]))
-        ranked = heapq.nlargest(RESULT_LIMIT, scores)
+    mode = filters.get("mode", "")
+    if text and mode == "semantic":
+        ranked = _semantic_rank(db, text, where, args, ollama, limit=RESULT_LIMIT)
         return [dict(db.execute(f"SELECT {RESULT_FIELDS} {BASE_QUERY} WHERE m.id = ?", (mid,)).fetchone(),
                      similarity=score) for score, mid in ranked], False
+    if text and mode == "hybrid":
+        bm25_ids = _keyword_rank(db, text, where, args, limit=HYBRID_CANDIDATES, relax_or=True)
+        sem_ranked = _semantic_rank(db, text, where, args, ollama, limit=HYBRID_CANDIDATES)
+        fused = reciprocal_rank_fusion(bm25_ids, sem_ranked, k=RRF_K, limit=RESULT_LIMIT)
+        results = []
+        for entry in fused:
+            row = db.execute(f"SELECT {RESULT_FIELDS} {BASE_QUERY} WHERE m.id = ?", (entry["id"],)).fetchone()
+            if row:
+                item = dict(row)
+                item["rrf_score"] = entry["rrf_score"]
+                if entry["similarity"] is not None:
+                    item["similarity"] = entry["similarity"]
+                if entry["bm25_rank"] is not None:
+                    item["bm25_rank"] = entry["bm25_rank"]
+                if entry["semantic_rank"] is not None:
+                    item["semantic_rank"] = entry["semantic_rank"]
+                results.append(item)
+        return results, False
     page = int(filters.get("page", "1") or 1)
     offset = (page - 1) * RESULT_LIMIT
     if text:

@@ -64,14 +64,15 @@ def select(filters, key, title, choices):
 
 
 def search_page(db, categories, filters):
-    rows, more = search(db, filters, Ollama() if filters.get("q") and filters.get("mode") == "semantic" else None)
+    use_ollama = bool(filters.get("q")) and filters.get("mode") in {"semantic", "hybrid"}
+    rows, more = search(db, filters, Ollama() if use_ollama else None)
     labels = [(row["id"], row["name"]) for row in (setting(db, "labels") or [])]
     labels = sorted({**{key: key.title() for key in ("DRAFT", "INBOX", "SENT", "SPAM", "TRASH")},
                      **dict(labels)}.items(), key=lambda label: label[1].casefold())
     category_choices = [(key, category_name(key)) for key in categories]
     form = (f'<form method="get" action="/"><div class="grid"><label>Search email'
             f'<input name="q" maxlength="500" value="{h(filters.get("q"))}"></label>'
-            + select(filters, "mode", "Search mode", [("", "Keyword"), ("semantic", "Semantic")])
+            + select(filters, "mode", "Search mode", [("", "Keyword"), ("hybrid", "Hybrid (BM25 + Semantic)"), ("semantic", "Semantic")])
             + select(filters, "category", "Category", [("", "Any category"), *category_choices])
             + select(filters, "disposition", "Decision", [("", "Any decision"), *LABELS.items()])
             + select(filters, "label", "Gmail label", [("", "Any label"), *labels])

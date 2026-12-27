@@ -10,6 +10,8 @@ from pathlib import Path
 
 from .backup import verify_backup
 from .classify import classify_all, generate_sample, rebuild_views, taxonomy
+from .cleanup import connect_write, remove_write_token, restore_messages, wipe_gmail
+from .documents import sync_document_embeddings, sync_documents
 from .exporter import check_account, export_archive, verify_archive
 from .gmail import connect
 from .index import setup, sync_embeddings, sync_text
@@ -42,10 +44,14 @@ def main(argv=None):
                                ("sample", "Classify a stratified sample and estimate full-run costs"),
                                ("classify", "Run an approved classification across the archive")):
         model_cmd = commands.add_parser(command, help=help_text)
-        model_cmd.add_argument("--model", default=CHAT_MODEL, help="Local Ollama model or an explicit OpenAI model ID")
+        model_cmd.add_argument("--model", default=CHAT_MODEL,
+                               help="Local Ollama model, OpenAI model ID, or OpenRouter provider/model slug")
         model_cmd.add_argument("--thinking", action="store_true", help="Use more reasoning on a compatible model")
         if command in {"propose-taxonomy", "sample"}:
             model_cmd.add_argument("--size", type=int, default=40)
+        if command in {"sample", "classify"}:
+            model_cmd.add_argument("--workers", type=int, default=1,
+                                   help="Concurrent model requests (default: 1)")
         if command == "sample":
             model_cmd.add_argument("--use-proposed-taxonomy", action="store_true",
                                    help="Use the taxonomy you reviewed in review/taxonomy-proposal.json")
@@ -55,9 +61,31 @@ def main(argv=None):
     index = commands.add_parser("index", help="Build the keyword index and optional semantic index")
     index.add_argument("--semantic", action="store_true")
     index.add_argument("--model", default=EMBED_MODEL)
+    index_docs = commands.add_parser("index-docs", help="Extract and index email PDFs and standalone files in documents/")
+    index_docs.add_argument("--semantic", action="store_true")
+    index_docs.add_argument("--model", default=EMBED_MODEL)
     commands.add_parser("views", help="Rebuild category and review folders from saved decisions")
     ui = commands.add_parser("serve", help="Open the browser interface on this computer")
     ui.add_argument("--port", type=int, default=8765)
+    wipe = commands.add_parser("wipe", help="Safely trash or delete archived Gmail messages (dry-run by default)")
+    wipe.add_argument("--keep-days", type=int, default=14, help="Keep messages newer than this many days (default: 14)")
+    wipe.add_argument("--keep-query", action="append", default=[],
+                      help="Gmail search query to exclude from wipe (repeatable, e.g. 'from:keep@example.com')")
+    wipe.add_argument("--mode", choices=("trash", "delete"), default="trash",
+                      help="Move to Trash (default) or permanently batchDelete")
+    wipe.add_argument("--delete-labels", action="store_true", help="Also delete custom user Gmail labels")
+    wipe.add_argument("--execute", action="store_true", help="Actually modify Gmail (omit for dry run)")
+    wipe.add_argument("--reauthorize", action="store_true", help="Refresh temporary Gmail write authorization")
+    wipe.add_argument("--remove-write-token", action="store_true",
+                      help="Delete temporary cleanup_token.json after running")
+    restore = commands.add_parser("restore", help="Re-import archived .eml messages back into Gmail")
+    restore.add_argument("targets", nargs="*", help="Gmail message IDs or .eml file paths")
+    restore.add_argument("--query", help="Local archive search query (FTS) of messages to restore")
+    restore.add_argument("--label", default="Restored", help="Gmail label to apply (default: Restored; empty for none)")
+    restore.add_argument("--execute", action="store_true", help="Actually import into Gmail (omit for dry run)")
+    restore.add_argument("--reauthorize", action="store_true", help="Refresh temporary Gmail write authorization")
+    restore.add_argument("--remove-write-token", action="store_true",
+                         help="Delete temporary cleanup_token.json after running")
     args = parser.parse_args(argv)
     os.umask(0o077)
     root = args.root.expanduser().resolve()
@@ -103,6 +131,13 @@ def main(argv=None):
                     indexed = sync_text(root, db, progress)
                 progress(f"Index ready · {indexed:,} messages added or updated")
                 complete = True
+            elif args.command == "index-docs":
+                if args.semantic:
+                    indexed = sync_document_embeddings(root, db, Ollama(), args.model, progress)
+                else:
+                    indexed = sync_documents(root, db, progress)
+                progress(f"Document index ready · {indexed:,} documents added or updated")
+                complete = True
             elif args.command in {"propose-taxonomy", "sample"}:
                 if args.size < 1:
                     raise ArchiveError("Choose a positive sample size.")
@@ -112,11 +147,13 @@ def main(argv=None):
                     progress(f"Review the proposed categories in the browser or at {proposal_path(root)}")
                     progress(f"Proposed {len(report['categories'])} categories from {report['sample_size']} messages")
                     return 0
+                if args.workers < 1:
+                    raise ArchiveError("Choose a positive worker count.")
                 mapping = adopt_proposal(root) if args.use_proposed_taxonomy else categories()
                 active = active_path(root)
                 excluded = json.loads(active.read_bytes()).get("sample_ids", []) if active.exists() else ()
                 report = generate_sample(root, db, client, args.model, args.thinking, mapping,
-                                         args.size, progress, excluded)
+                                         args.size, progress, excluded, workers=args.workers)
                 rebuild_views(root, db, mapping)
                 progress(f"Review the sample in the browser or at {root / 'review' / 'classification-sample.json'}")
                 progress(f"Estimated full run · {report['estimated_total_hours']:.2f} hours · "
@@ -125,10 +162,29 @@ def main(argv=None):
             elif args.command == "classify":
                 if args.limit is not None and args.limit < 1:
                     raise ArchiveError("Choose a positive batch size.")
+                if args.workers < 1:
+                    raise ArchiveError("Choose a positive worker count.")
                 mapping = categories()
                 classify_all(root, db, model_client(args.model), args.model, args.thinking, mapping,
-                             args.approve_sample, progress, args.limit)
+                             args.approve_sample, progress, args.limit, workers=args.workers)
                 rebuild_views(root, db, mapping)
+                complete = True
+            elif args.command == "wipe":
+                gmail_write = connect_write(root, db, reauthorize=args.reauthorize)
+                wipe_gmail(db, gmail_write, keep_days=args.keep_days, keep_queries=args.keep_query,
+                           mode=args.mode, delete_labels=args.delete_labels,
+                           execute=args.execute, progress=progress)
+                if args.remove_write_token and remove_write_token(root):
+                    progress("Removed temporary Gmail write token.")
+                complete = True
+            elif args.command == "restore":
+                if not args.targets and not args.query:
+                    raise ArchiveError("Pass message IDs, .eml paths, or --query to restore.")
+                gmail_write = connect_write(root, db, reauthorize=args.reauthorize) if args.execute else None
+                restore_messages(root, db, gmail_write, targets=args.targets, query=args.query,
+                                 label_name=args.label or None, execute=args.execute, progress=progress)
+                if args.remove_write_token and remove_write_token(root):
+                    progress("Removed temporary Gmail write token.")
                 complete = True
             else:
                 setup(db)

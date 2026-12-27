@@ -1,5 +1,6 @@
-"""Reviewable, resumable classification with a local structured-output model."""
+"""Reviewable, resumable classification with a local or remote structured-output model."""
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import random
@@ -147,13 +148,15 @@ def config_for(client, model, categories, thinking, priorities):
             "priorities_hash": digest(priorities.encode()), "thinking": thinking}
 
 
-def classify_one(db, client, config, categories, target, priorities):
+def prepare_target(db, config, target):
     data = input_data(db, target)
     signature = digest(json_text([config, data]).encode())
     previous = db.execute("SELECT result FROM classification WHERE id = ? AND input_hash = ?",
                           (target["id"], signature)).fetchone()
-    if previous:
-        return json.loads(previous["result"]), False
+    return data, signature, (json.loads(previous["result"]) if previous else None)
+
+
+def call_model(client, config, categories, target_id, data, priorities):
     start = monotonic()
     for _ in range(2):
         result, usage = client.chat_json(config["model"], SYSTEM + json_text(categories)
@@ -165,13 +168,25 @@ def classify_one(db, client, config, categories, target, priorities):
             continue
         break
     else:
-        raise ArchiveError(f"The model returned invalid classification twice for Gmail ID {target['id']}.")
+        raise ArchiveError(f"The model returned invalid classification twice for Gmail ID {target_id}.")
     result.update(model=config["model"], prompt_version=PROMPT_VERSION, **usage, seconds=monotonic() - start)
+    return result
+
+
+def save_classification(db, target_id, signature, config, result):
     with db:
         db.execute("INSERT OR REPLACE INTO classification VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (
-            target["id"], signature, json_text(result), result["primary_category"], result["disposition"],
+            target_id, signature, json_text(result), result["primary_category"], result["disposition"],
             result["confidence"], config["model"], PROMPT_VERSION,
         ))
+
+
+def classify_one(db, client, config, categories, target, priorities):
+    data, signature, previous = prepare_target(db, config, target)
+    if previous:
+        return previous, False
+    result = call_model(client, config, categories, target["id"], data, priorities)
+    save_classification(db, target["id"], signature, config, result)
     return result, True
 
 
@@ -211,30 +226,61 @@ def sample_selection(db, size, excluded=()):
     return chosen
 
 
-def generate_sample(root, db, client, model, thinking, categories, size, progress, excluded=()):
+def generate_sample(root, db, client, model, thinking, categories, size, progress, excluded=(), workers=1):
     sync_text(root, db, progress)
     priorities = owner_priorities(root)
     config = config_for(client, model, categories, thinking, priorities)
     chosen = sample_selection(db, size, excluded) or sample_selection(db, size)
     if not chosen:
         raise ArchiveError("Download messages before running a classification sample.")
-    results = []
+    workers = max(1, workers)
     archive_size = db.execute("SELECT count(*) FROM messages").fetchone()[0]
-    for number, (stratum, message_id) in enumerate(chosen, 1):
+    results = [None] * len(chosen)
+    pending = []
+    done = 0
+    for idx, (stratum, message_id) in enumerate(chosen):
         target = db.execute(SELECT_TARGET + "WHERE m.id = ?", (message_id,)).fetchone()
-        result, _ = classify_one(db, client, config, categories, target, priorities)
-        results.append({"id": message_id, "stratum": stratum, "subject": target["subject"], **result})
-        progress(f"Classification sample · {number:,}/{len(chosen):,}")
+        data, signature, cached = prepare_target(db, config, target)
+        if cached is not None:
+            results[idx] = {"id": message_id, "stratum": stratum, "subject": target["subject"], **cached}
+            done += 1
+            progress(f"Classification sample · {done:,}/{len(chosen):,}")
+        else:
+            pending.append((idx, stratum, target, data, signature))
+    if workers == 1:
+        for idx, stratum, target, data, signature in pending:
+            result = call_model(client, config, categories, target["id"], data, priorities)
+            save_classification(db, target["id"], signature, config, result)
+            results[idx] = {"id": target["id"], "stratum": stratum, "subject": target["subject"], **result}
+            done += 1
+            progress(f"Classification sample · {done:,}/{len(chosen):,}")
+    elif pending:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(call_model, client, config, categories, target["id"], data, priorities):
+                    (idx, stratum, target, signature)
+                for idx, stratum, target, data, signature in pending
+            }
+            for future in as_completed(futures):
+                idx, stratum, target, signature = futures[future]
+                result = future.result()
+                save_classification(db, target["id"], signature, config, result)
+                results[idx] = {"id": target["id"], "stratum": stratum, "subject": target["subject"], **result}
+                done += 1
+                progress(f"Classification sample · {done:,}/{len(chosen):,}")
     factor = archive_size / len(results)
     input_tokens = round(sum(row["input_tokens"] for row in results) * factor)
     output_tokens = round(sum(row["output_tokens"] for row in results) * factor)
+    measured_costs = [row["cost_usd"] for row in results if isinstance(row.get("cost_usd"), (int, float))]
+    cost_usd = (round(sum(measured_costs) * factor, 4) if len(measured_costs) == len(results)
+                else estimated_cost(model, input_tokens, output_tokens))
     report = {
         "created_at": now(), "configuration": config,
         "archive_fingerprint": archive_fingerprint(db), "archive_size": archive_size,
         "sample_size": len(results), "results": results,
-        "estimated_model_api_cost_usd": estimated_cost(model, input_tokens, output_tokens),
+        "estimated_model_api_cost_usd": cost_usd,
         "estimated_total_input_tokens": input_tokens, "estimated_total_output_tokens": output_tokens,
-        "estimated_total_hours": round(sum(row["seconds"] for row in results) * factor / 3600, 4),
+        "estimated_total_hours": round(sum(row["seconds"] for row in results) * factor / 3600 / workers, 4),
     }
     report["approval_code"] = digest(json_text(report).encode())[:16]
     atomic_write(root / "review" / "classification-sample.json", (json_text(report) + "\n").encode())
@@ -248,7 +294,7 @@ def sample_report(root):
         return None
 
 
-def classify_all(root, db, client, model, thinking, categories, approval, progress, limit=None):
+def classify_all(root, db, client, model, thinking, categories, approval, progress, limit=None, workers=1):
     report = sample_report(root)
     if not report or approval != report["approval_code"]:
         raise ArchiveError("Review the classification sample and pass its approval code to classify.")
@@ -257,6 +303,7 @@ def classify_all(root, db, client, model, thinking, categories, approval, progre
     if config != report["configuration"] or archive_fingerprint(db) != report["archive_fingerprint"]:
         raise ArchiveError("The archive, model, taxonomy, or priorities changed. Generate and review a new sample.")
     sync_text(root, db, progress)
+    workers = max(1, workers)
     total = report["archive_size"]
     run = setting(db, "classification_run", {})
     if run.get("approval_code") != approval:
@@ -267,17 +314,49 @@ def classify_all(root, db, client, model, thinking, categories, approval, progre
         rows = db.execute(SELECT_TARGET + "WHERE m.id > ? ORDER BY m.id LIMIT 100", (last_id,)).fetchall()
         if not rows:
             break
+        if workers == 1:
+            for target in rows:
+                _, created = classify_one(db, client, config, categories, target, priorities)
+                new += created
+                last_id = target["id"]
+                checked += 1
+                if checked % 10 == 0:
+                    progress(f"Classification · {checked:,}/{total:,} checked")
+                if limit is not None and new >= limit:
+                    break
+            with db:
+                set_setting(db, "classification_run", {**run, "checked": checked, "last_id": last_id})
+            continue
+        chunk_targets = []
+        uncached = []
         for target in rows:
-            _, created = classify_one(db, client, config, categories, target, priorities)
-            new += created
-            last_id = target["id"]
-            checked += 1
-            if checked % 10 == 0:
-                progress(f"Classification · {checked:,}/{total:,} checked")
-            if limit is not None and new >= limit:
-                break
+            data, signature, cached = prepare_target(db, config, target)
+            chunk_targets.append(target)
+            if cached is None:
+                uncached.append((target, data, signature))
+                if limit is not None and new + len(uncached) >= limit:
+                    break
+        if uncached:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {
+                    pool.submit(call_model, client, config, categories, target["id"], data, priorities):
+                        (target, signature)
+                    for target, data, signature in uncached
+                }
+                completed_in_chunk = 0
+                for future in as_completed(futures):
+                    target, signature = futures[future]
+                    result = future.result()
+                    save_classification(db, target["id"], signature, config, result)
+                    new += 1
+                    completed_in_chunk += 1
+                    if completed_in_chunk % 10 == 0:
+                        progress(f"Classification · {checked + completed_in_chunk:,}/{total:,} checked ({new:,} new)")
+        last_id = chunk_targets[-1]["id"]
+        checked += len(chunk_targets)
         with db:
             set_setting(db, "classification_run", {**run, "checked": checked, "last_id": last_id})
+        progress(f"Classification · {checked:,}/{total:,} checked")
     status = "complete" if checked == total else "batch saved"
     progress(f"Classification {status} · {new:,} new · {checked:,}/{total:,} checked")
 

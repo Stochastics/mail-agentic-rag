@@ -7,3 +7,9 @@
 !email_archive/*.py
 !tests/
 !tests/test_*.py
+!eval/
+!eval/*.py
+!eval/RESULTS.md
+!eval/results.json
+!docs/
+!docs/ENGINEERING_GUIDE.md

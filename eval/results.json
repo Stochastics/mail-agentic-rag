@@ -1,0 +1,4245 @@
+{
+ "model": "qwen3-embedding:0.6b",
+ "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+ "corpus": 498,
+ "systems": {
+  "Keyword (all terms)": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 0.3805840096902102,
+    "top5": [
+     "fridge-order"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 0.08724999497644603,
+    "top5": [
+     "flight-lisbon"
+    ],
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "mrr": 1.0,
+    "ndcg@10": 0.6131471927654584
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 0.08100000559352338,
+    "top5": [
+     "pet-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 0.0644999963697046,
+    "top5": [
+     "parking-ticket"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 0.056416000006720424,
+    "top5": [
+     "guitar-order"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 0.06175000453367829,
+    "top5": [
+     "water-heater"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 0.07258399273268878,
+    "top5": [
+     "car-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 0.05937500100117177,
+    "top5": [
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 0.07333300891332328,
+    "top5": [
+     "fridge-repair"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.7262287617954056
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 0.048582995077595115,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 0.06454199319705367,
+    "top5": [
+     "eye-rx"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 0.06500000017695129,
+    "top5": [
+     "property-tax"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 0.06304099224507809,
+    "top5": [
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 0.058125006034970284,
+    "top5": [
+     "roof-quote"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 0.07633300265297294,
+    "top5": [
+     "offer"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 0.07670799095649272,
+    "top5": [
+     "contract-renewal"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 0.04733300011139363,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 0.06291600584518164,
+    "top5": [
+     "bloodwork"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 0.05862499529030174,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 0.06554099672939628,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 0.05975000385660678,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 0.056208009482361376,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 0.05737498577218503,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 0.057375000324100256,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 0.0619589991401881,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 0.056374992709606886,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 0.060291000409051776,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 0.05575000250246376,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 0.05166701157577336,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 0.054750009439885616,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 0.054957999964244664,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 0.05162500019650906,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 0.05874999624211341,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 0.05162500019650906,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 0.05729199619963765,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 0.04341700696386397,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 0.044665997847914696,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 0.054207994253374636,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 0.0532910053152591,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 0.05466699076350778,
+    "top5": [],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   }
+  ],
+  "BM25 (OR fallback)": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 0.12358299863990396,
+    "top5": [
+     "fridge-order",
+     "dishwasher-order"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 0.0976250012172386,
+    "top5": [
+     "flight-lisbon",
+     "flight-denver",
+     "flight-change"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.9197207891481876
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 0.09791599586606026,
+    "top5": [
+     "pet-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 0.08370900468435138,
+    "top5": [
+     "parking-ticket"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 0.03666599513962865,
+    "top5": [
+     "guitar-order"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 0.08187499770428985,
+    "top5": [
+     "water-heater"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 0.2665840002009645,
+    "top5": [
+     "car-insurance",
+     "filler-005",
+     "filler-013",
+     "filler-021",
+     "filler-029"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 0.08183399040717632,
+    "top5": [
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 0.12054099352099001,
+    "top5": [
+     "fridge-repair",
+     "fridge-recall",
+     "fridge-order",
+     "band-gig",
+     "sister-loan"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 0.07979199290275574,
+    "top5": [
+     "cat-vaccine"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 0.09058399882633239,
+    "top5": [
+     "eye-rx"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 0.13087499246466905,
+    "top5": [
+     "property-tax",
+     "filler-200",
+     "filler-304",
+     "filler-328",
+     "filler-448"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 0.1212499919347465,
+    "top5": [
+     "car-service",
+     "filler-024",
+     "filler-096",
+     "filler-168",
+     "filler-073"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 0.08537500980310142,
+    "top5": [
+     "roof-quote",
+     "roof-leak"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 0.2733340079430491,
+    "top5": [
+     "offer",
+     "refi-close",
+     "filler-006",
+     "filler-014",
+     "filler-022"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 0.6107500084908679,
+    "top5": [
+     "contract-renewal",
+     "flight-change",
+     "project-postmortem",
+     "dad-recipe",
+     "breach"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 0.247582996962592,
+    "top5": [
+     "hotel-lisbon",
+     "filler-007",
+     "filler-015",
+     "filler-023",
+     "filler-031"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 0.0940000027185306,
+    "top5": [
+     "bloodwork"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 0.11949999316129833,
+    "top5": [
+     "sister-loan",
+     "fridge-order",
+     "roof-leak"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.17376534287144002
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 1.157000006060116,
+    "top5": [
+     "sister-loan",
+     "login-alert",
+     "cat-vaccine",
+     "parking-ticket",
+     "band-gig"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 0.8617080020485446,
+    "top5": [
+     "filler-002",
+     "filler-018",
+     "filler-058",
+     "filler-202",
+     "filler-210"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 1.424458998371847,
+    "top5": [
+     "login-alert",
+     "interview",
+     "filler-007",
+     "filler-015",
+     "filler-023"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.015625,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 1.4052500046091154,
+    "top5": [
+     "roof-leak",
+     "cat-sitter",
+     "refi-close",
+     "flight-change",
+     "project-postmortem"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.007518796992481203,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 1.0152499889954925,
+    "top5": [
+     "wedding",
+     "water-heater",
+     "bloodwork",
+     "filler-003",
+     "filler-011"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 1.5345830033766106,
+    "top5": [
+     "sister-loan",
+     "library-fine",
+     "stream-price",
+     "hotel-lisbon",
+     "filler-004"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 0.36012499185744673,
+    "top5": [
+     "tax-missing-form",
+     "flight-lisbon",
+     "sister-loan",
+     "hotel-lisbon",
+     "car-service"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 1.037417008774355,
+    "top5": [
+     "gym-cancel",
+     "course-grade",
+     "filler-361",
+     "filler-192",
+     "filler-344"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 1.073583000106737,
+    "top5": [
+     "gym-cancel",
+     "login-alert",
+     "reject",
+     "moving-help",
+     "car-recall"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 0.9790419862838462,
+    "top5": [
+     "wedding",
+     "refi-close",
+     "filler-032",
+     "filler-040",
+     "filler-088"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714574
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 0.7875410083215684,
+    "top5": [
+     "tax-missing-form",
+     "roof-leak",
+     "filler-005",
+     "filler-013",
+     "filler-021"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 0.5086670134915039,
+    "top5": [
+     "roof-leak",
+     "parking-ticket",
+     "dentist",
+     "cat-sitter",
+     "sister-loan"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 1.3535000034607947,
+    "top5": [
+     "login-alert",
+     "car-insurance",
+     "filler-007",
+     "filler-015",
+     "filler-023"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.014925373134328358,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 1.1118750117020682,
+    "top5": [
+     "tax-missing-form",
+     "fridge-recall",
+     "reference",
+     "moving-help",
+     "car-recall"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6240505200038378
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 0.9774159989319742,
+    "top5": [
+     "contract-renewal",
+     "band-gig",
+     "flight-change",
+     "project-postmortem",
+     "band-rehearsal"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25,
+    "ndcg@10": 0.4306765580733931
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 0.5172499950276688,
+    "top5": [
+     "tax-missing-form",
+     "band-gig",
+     "cat-sitter",
+     "roof-leak",
+     "flight-denver"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 0.08733299910090864,
+    "top5": [
+     "roof-leak",
+     "moving-help",
+     "wedding"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 0.08199999865610152,
+    "top5": [
+     "sister-loan",
+     "dad-recipe"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714574
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 1.1149999918416142,
+    "top5": [
+     "band-rehearsal",
+     "filler-004",
+     "filler-012",
+     "filler-020",
+     "filler-028"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 0.1492080045863986,
+    "top5": [
+     "login-alert",
+     "car-recall",
+     "tax-missing-form",
+     "sister-loan",
+     "moving-help"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 0.12112500553485006,
+    "top5": [
+     "sister-loan",
+     "parking-ticket",
+     "cat-sitter",
+     "dentist"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg@10": 0.5
+   }
+  ],
+  "Dense 256": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 34.48170800402295,
+    "top5": [
+     "interview",
+     "filler-076",
+     "filler-094",
+     "filler-022",
+     "filler-446"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 30.052500005695038,
+    "top5": [
+     "flight-change",
+     "flight-lisbon",
+     "flight-denver",
+     "filler-260",
+     "filler-316"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 31.29616599471774,
+    "top5": [
+     "pet-insurance",
+     "filler-073",
+     "filler-251",
+     "filler-417",
+     "filler-260"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 32.145707999006845,
+    "top5": [
+     "filler-244",
+     "filler-340",
+     "filler-276",
+     "parking-ticket",
+     "filler-228"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25,
+    "ndcg@10": 0.4306765580733931
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 32.60900000168476,
+    "top5": [
+     "guitar-order",
+     "pet-insurance",
+     "interview",
+     "filler-427",
+     "filler-243"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 34.68566700757947,
+    "top5": [
+     "water-heater",
+     "guitar-order",
+     "piano-tuner",
+     "filler-441",
+     "reject"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 35.819583004922606,
+    "top5": [
+     "car-insurance",
+     "filler-317",
+     "filler-325",
+     "filler-005",
+     "filler-349"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 35.06116700009443,
+    "top5": [
+     "filler-057",
+     "filler-049",
+     "filler-217",
+     "filler-355",
+     "refi-close"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 35.64112501044292,
+    "top5": [
+     "fridge-repair",
+     "fridge-order",
+     "fridge-recall",
+     "furnace",
+     "filler-250"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 41.79808299522847,
+    "top5": [
+     "cat-vaccine",
+     "reject",
+     "filler-044",
+     "filler-228",
+     "filler-100"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 42.293416991014965,
+    "top5": [
+     "eye-rx",
+     "eye-appt",
+     "filler-401",
+     "bloodwork",
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 42.91012499015778,
+    "top5": [
+     "property-tax",
+     "library-fine",
+     "filler-258",
+     "filler-328",
+     "filler-203"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 45.7439999881899,
+    "top5": [
+     "car-service",
+     "filler-418",
+     "filler-178",
+     "filler-066",
+     "filler-168"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 51.59583299246151,
+    "top5": [
+     "roof-quote",
+     "bloodwork",
+     "filler-265",
+     "car-service",
+     "car-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 49.696167014189996,
+    "top5": [
+     "offer",
+     "filler-222",
+     "filler-038",
+     "filler-278",
+     "filler-406"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 49.31833299633581,
+    "top5": [
+     "contract-renewal",
+     "refi-close",
+     "reject",
+     "library-fine",
+     "filler-057"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 44.33145800430793,
+    "top5": [
+     "flight-lisbon",
+     "hotel-lisbon",
+     "filler-191",
+     "filler-447",
+     "filler-175"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.7967075809905066
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 42.136167001444846,
+    "top5": [
+     "bloodwork",
+     "pet-insurance",
+     "cat-vet",
+     "car-insurance",
+     "piano-tuner"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 39.71612500026822,
+    "top5": [
+     "filler-130",
+     "filler-250",
+     "filler-162",
+     "filler-154",
+     "filler-208"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.09090909090909091,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 37.485416993149556,
+    "top5": [
+     "flight-change",
+     "flight-lisbon",
+     "filler-255",
+     "filler-247",
+     "filler-415"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 36.63991599751171,
+    "top5": [
+     "filler-210",
+     "filler-018",
+     "filler-386",
+     "filler-002",
+     "filler-202"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.043478260869565216,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 32.348541004466824,
+    "top5": [
+     "filler-299",
+     "library-fine",
+     "filler-163",
+     "tax-missing-form",
+     "filler-355"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25,
+    "ndcg@10": 0.4306765580733931
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 31.816832997719757,
+    "top5": [
+     "reject",
+     "offer",
+     "filler-246",
+     "filler-158",
+     "filler-174"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 32.506249990547076,
+    "top5": [
+     "filler-338",
+     "filler-442",
+     "filler-394",
+     "filler-106",
+     "filler-434"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125,
+    "ndcg@10": 0.26064801430716
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 33.69850000308361,
+    "top5": [
+     "tax-refund",
+     "sister-loan",
+     "refi-close",
+     "offer",
+     "filler-131"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 32.170209000469185,
+    "top5": [
+     "login-alert",
+     "breach",
+     "reject",
+     "cat-sitter",
+     "gym-cancel"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 33.808959007728845,
+    "top5": [
+     "piano-tuner",
+     "filler-098",
+     "filler-378",
+     "filler-410",
+     "filler-274"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 37.8073749889154,
+    "top5": [
+     "band-gig",
+     "band-rehearsal",
+     "interview",
+     "contract-renewal",
+     "flight-change"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 35.554791989852674,
+    "top5": [
+     "refi-close",
+     "property-tax",
+     "library-fine",
+     "offer",
+     "filler-145"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 35.16004199627787,
+    "top5": [
+     "stream-price",
+     "car-insurance",
+     "filler-376",
+     "band-gig",
+     "filler-112"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 35.732540985918604,
+    "top5": [
+     "dentist",
+     "cat-vet",
+     "cat-sitter",
+     "piano-tuner",
+     "project-postmortem"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 39.28108300897293,
+    "top5": [
+     "sister-loan",
+     "refi-close",
+     "cat-sitter",
+     "filler-131",
+     "filler-435"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 39.67091700178571,
+    "top5": [
+     "car-recall",
+     "filler-313",
+     "filler-305",
+     "filler-265",
+     "filler-041"
+    ],
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "mrr": 1.0,
+    "ndcg@10": 0.6131471927654584
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 40.708082990022376,
+    "top5": [
+     "project-postmortem",
+     "furnace",
+     "fridge-recall",
+     "contract-renewal",
+     "fridge-repair"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 41.91312500915956,
+    "top5": [
+     "furnace",
+     "filler-314",
+     "filler-378",
+     "filler-410",
+     "filler-274"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 45.84141699888278,
+    "top5": [
+     "wedding",
+     "filler-028",
+     "eye-appt",
+     "filler-140",
+     "filler-412"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 49.15854199498426,
+    "top5": [
+     "dad-recipe",
+     "filler-386",
+     "filler-210",
+     "filler-018",
+     "filler-058"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 44.20624999329448,
+    "top5": [
+     "band-rehearsal",
+     "piano-tuner",
+     "filler-074",
+     "reject",
+     "filler-194"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 42.368958005681634,
+    "top5": [
+     "course-grade",
+     "interview",
+     "sister-loan",
+     "reject",
+     "eye-appt"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 40.58662500756327,
+    "top5": [
+     "cat-sitter",
+     "wedding",
+     "filler-202",
+     "filler-210",
+     "filler-002"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   }
+  ],
+  "Hybrid RRF 256": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 37.903375006862916,
+    "top5": [
+     "fridge-order",
+     "dishwasher-order",
+     "interview",
+     "filler-076",
+     "filler-094"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 34.601291990838945,
+    "top5": [
+     "flight-lisbon",
+     "flight-change",
+     "flight-denver",
+     "filler-260",
+     "filler-316"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 39.27349999139551,
+    "top5": [
+     "pet-insurance",
+     "filler-073",
+     "filler-251",
+     "filler-417",
+     "filler-260"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 33.700499989208765,
+    "top5": [
+     "parking-ticket",
+     "filler-244",
+     "filler-340",
+     "filler-276",
+     "filler-228"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 32.072292000520974,
+    "top5": [
+     "guitar-order",
+     "pet-insurance",
+     "interview",
+     "filler-427",
+     "filler-243"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 34.369500004686415,
+    "top5": [
+     "water-heater",
+     "guitar-order",
+     "piano-tuner",
+     "filler-441",
+     "reject"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 36.2592909950763,
+    "top5": [
+     "car-insurance",
+     "filler-005",
+     "filler-085",
+     "filler-053",
+     "filler-157"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 33.64787499594968,
+    "top5": [
+     "car-service",
+     "filler-057",
+     "filler-049",
+     "filler-217",
+     "filler-355"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 33.712624994223006,
+    "top5": [
+     "fridge-repair",
+     "fridge-order",
+     "fridge-recall",
+     "band-gig",
+     "furnace"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 37.39645899622701,
+    "top5": [
+     "cat-vaccine",
+     "reject",
+     "filler-044",
+     "filler-228",
+     "filler-100"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 39.75645899481606,
+    "top5": [
+     "eye-rx",
+     "eye-appt",
+     "filler-401",
+     "bloodwork",
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 41.63141699973494,
+    "top5": [
+     "property-tax",
+     "filler-328",
+     "filler-258",
+     "filler-200",
+     "filler-417"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 44.7976660070708,
+    "top5": [
+     "car-service",
+     "filler-024",
+     "filler-168",
+     "filler-096",
+     "filler-418"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 45.136792003177106,
+    "top5": [
+     "roof-quote",
+     "roof-leak",
+     "bloodwork",
+     "filler-265",
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 48.697124992031604,
+    "top5": [
+     "offer",
+     "refi-close",
+     "filler-038",
+     "filler-062",
+     "filler-022"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 47.493167003267445,
+    "top5": [
+     "contract-renewal",
+     "filler-051",
+     "filler-195",
+     "filler-003",
+     "project-postmortem"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 48.43566700583324,
+    "top5": [
+     "hotel-lisbon",
+     "filler-023",
+     "filler-015",
+     "filler-191",
+     "filler-175"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 41.03987501002848,
+    "top5": [
+     "bloodwork",
+     "pet-insurance",
+     "cat-vet",
+     "car-insurance",
+     "piano-tuner"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 36.701542005175725,
+    "top5": [
+     "fridge-order",
+     "roof-leak",
+     "filler-130",
+     "sister-loan",
+     "filler-250"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.07142857142857142,
+    "ndcg@10": 0.27541155237618664
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 35.22116699605249,
+    "top5": [
+     "flight-denver",
+     "filler-004",
+     "filler-020",
+     "filler-012",
+     "hotel-lisbon"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.03571428571428571,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 36.82033299992327,
+    "top5": [
+     "filler-018",
+     "filler-002",
+     "filler-210",
+     "filler-058",
+     "filler-386"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 34.868834001827054,
+    "top5": [
+     "tax-missing-form",
+     "interview",
+     "library-fine",
+     "filler-252",
+     "filler-180"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 33.10174999933224,
+    "top5": [
+     "reject",
+     "project-postmortem",
+     "filler-092",
+     "reference",
+     "filler-116"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 32.26154200092424,
+    "top5": [
+     "wedding",
+     "filler-067",
+     "filler-083",
+     "filler-075",
+     "filler-171"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.041666666666666664,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 31.919832996209152,
+    "top5": [
+     "sister-loan",
+     "refi-close",
+     "offer",
+     "stream-price",
+     "filler-132"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125,
+    "ndcg@10": 0.3154648767857287
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 31.28154198930133,
+    "top5": [
+     "reject",
+     "fridge-recall",
+     "sister-loan",
+     "offer",
+     "parking-ticket"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.14285714285714285,
+    "ndcg@10": 0.35831869079380047
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 35.31504199781921,
+    "top5": [
+     "filler-192",
+     "filler-361",
+     "filler-344",
+     "filler-098",
+     "filler-169"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.024390243902439025,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 36.876999991363846,
+    "top5": [
+     "flight-change",
+     "gym-cancel",
+     "moving-help",
+     "reject",
+     "project-postmortem"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.16666666666666666,
+    "ndcg@10": 0.3562071871080222
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 35.054374995524995,
+    "top5": [
+     "refi-close",
+     "filler-144",
+     "filler-344",
+     "filler-352",
+     "filler-104"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 35.52483300154563,
+    "top5": [
+     "water-heater",
+     "car-insurance",
+     "fridge-repair",
+     "filler-061",
+     "filler-173"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.14285714285714285,
+    "ndcg@10": 0.3333333333333333
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 36.37541699572466,
+    "top5": [
+     "dentist",
+     "cat-sitter",
+     "project-postmortem",
+     "bloodwork",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 37.518166995141655,
+    "top5": [
+     "sister-loan",
+     "filler-131",
+     "car-insurance",
+     "filler-075",
+     "filler-435"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 37.96345800219569,
+    "top5": [
+     "car-recall",
+     "moving-help",
+     "fridge-recall",
+     "filler-024",
+     "filler-096"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.9197207891481876
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 36.08049999456853,
+    "top5": [
+     "contract-renewal",
+     "project-postmortem",
+     "band-rehearsal",
+     "flight-change",
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714574
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 35.05945799406618,
+    "top5": [
+     "roof-leak",
+     "filler-154",
+     "filler-050",
+     "filler-250",
+     "filler-130"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 37.467916001332924,
+    "top5": [
+     "wedding",
+     "moving-help",
+     "roof-leak",
+     "filler-028",
+     "eye-appt"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 39.79987499769777,
+    "top5": [
+     "dad-recipe",
+     "sister-loan",
+     "filler-386",
+     "filler-210",
+     "filler-018"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 36.94008299498819,
+    "top5": [
+     "band-rehearsal",
+     "filler-004",
+     "filler-012",
+     "filler-084",
+     "filler-020"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 36.23287500522565,
+    "top5": [
+     "sister-loan",
+     "reference",
+     "bloodwork",
+     "course-grade",
+     "login-alert"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25,
+    "ndcg@10": 0.4306765580733931
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 35.50087499024812,
+    "top5": [
+     "cat-sitter",
+     "dentist",
+     "sister-loan",
+     "parking-ticket",
+     "wedding"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   }
+  ],
+  "Hybrid RRF 256, no OR fallback": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 33.73954200651497,
+    "top5": [
+     "fridge-order",
+     "interview",
+     "filler-076",
+     "filler-094",
+     "filler-022"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 33.39929100184236,
+    "top5": [
+     "flight-lisbon",
+     "flight-change",
+     "flight-denver",
+     "filler-260",
+     "filler-316"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 34.07762499409728,
+    "top5": [
+     "pet-insurance",
+     "filler-073",
+     "filler-251",
+     "filler-417",
+     "filler-260"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 34.13629101123661,
+    "top5": [
+     "parking-ticket",
+     "filler-244",
+     "filler-340",
+     "filler-276",
+     "filler-228"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 33.0731249996461,
+    "top5": [
+     "guitar-order",
+     "pet-insurance",
+     "interview",
+     "filler-427",
+     "filler-243"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 34.19129199755844,
+    "top5": [
+     "water-heater",
+     "guitar-order",
+     "piano-tuner",
+     "filler-441",
+     "reject"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 47.814958001254126,
+    "top5": [
+     "car-insurance",
+     "filler-317",
+     "filler-325",
+     "filler-005",
+     "filler-349"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 31.92808300082106,
+    "top5": [
+     "car-service",
+     "filler-057",
+     "filler-049",
+     "filler-217",
+     "filler-355"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 32.52316599537153,
+    "top5": [
+     "fridge-repair",
+     "fridge-order",
+     "fridge-recall",
+     "furnace",
+     "filler-250"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 36.95595799945295,
+    "top5": [
+     "cat-vaccine",
+     "reject",
+     "filler-044",
+     "filler-228",
+     "filler-100"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 37.50179200142156,
+    "top5": [
+     "eye-rx",
+     "eye-appt",
+     "filler-401",
+     "bloodwork",
+     "car-service"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 42.42824998800643,
+    "top5": [
+     "property-tax",
+     "library-fine",
+     "filler-258",
+     "filler-328",
+     "filler-203"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 45.80666699621361,
+    "top5": [
+     "car-service",
+     "filler-418",
+     "filler-178",
+     "filler-066",
+     "filler-168"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 49.38774999754969,
+    "top5": [
+     "roof-quote",
+     "bloodwork",
+     "filler-265",
+     "car-service",
+     "car-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 53.15829100436531,
+    "top5": [
+     "offer",
+     "filler-222",
+     "filler-038",
+     "filler-278",
+     "filler-406"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 50.923874994623475,
+    "top5": [
+     "contract-renewal",
+     "refi-close",
+     "reject",
+     "library-fine",
+     "filler-057"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 47.06599999917671,
+    "top5": [
+     "flight-lisbon",
+     "hotel-lisbon",
+     "filler-191",
+     "filler-447",
+     "filler-175"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.7967075809905066
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 45.55120899749454,
+    "top5": [
+     "bloodwork",
+     "pet-insurance",
+     "cat-vet",
+     "car-insurance",
+     "piano-tuner"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 41.442916000960395,
+    "top5": [
+     "filler-130",
+     "filler-250",
+     "filler-162",
+     "filler-154",
+     "filler-208"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.09090909090909091,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 34.72516700276174,
+    "top5": [
+     "flight-change",
+     "flight-lisbon",
+     "filler-255",
+     "filler-247",
+     "filler-415"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 34.039584003039636,
+    "top5": [
+     "filler-210",
+     "filler-018",
+     "filler-386",
+     "filler-002",
+     "filler-202"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.043478260869565216,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 32.985500001814216,
+    "top5": [
+     "filler-299",
+     "library-fine",
+     "filler-163",
+     "tax-missing-form",
+     "filler-355"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25,
+    "ndcg@10": 0.4306765580733931
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 33.53883299860172,
+    "top5": [
+     "reject",
+     "offer",
+     "filler-246",
+     "filler-158",
+     "filler-174"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 33.83866600051988,
+    "top5": [
+     "filler-338",
+     "filler-442",
+     "filler-394",
+     "filler-106",
+     "filler-434"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125,
+    "ndcg@10": 0.26064801430716
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 33.10250000504311,
+    "top5": [
+     "tax-refund",
+     "sister-loan",
+     "refi-close",
+     "offer",
+     "filler-131"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 34.70962500432506,
+    "top5": [
+     "login-alert",
+     "breach",
+     "reject",
+     "cat-sitter",
+     "gym-cancel"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 35.79045899095945,
+    "top5": [
+     "piano-tuner",
+     "filler-098",
+     "filler-378",
+     "filler-410",
+     "filler-274"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 36.25054200529121,
+    "top5": [
+     "band-gig",
+     "band-rehearsal",
+     "interview",
+     "contract-renewal",
+     "flight-change"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 37.38874998816755,
+    "top5": [
+     "refi-close",
+     "property-tax",
+     "library-fine",
+     "offer",
+     "filler-145"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 36.48370900191367,
+    "top5": [
+     "stream-price",
+     "car-insurance",
+     "filler-376",
+     "band-gig",
+     "filler-112"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 36.17224999470636,
+    "top5": [
+     "dentist",
+     "cat-vet",
+     "cat-sitter",
+     "piano-tuner",
+     "project-postmortem"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 36.13300000142772,
+    "top5": [
+     "sister-loan",
+     "refi-close",
+     "cat-sitter",
+     "filler-131",
+     "filler-435"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 37.188832997344434,
+    "top5": [
+     "car-recall",
+     "filler-313",
+     "filler-305",
+     "filler-265",
+     "filler-041"
+    ],
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "mrr": 1.0,
+    "ndcg@10": 0.6131471927654584
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 34.54283300379757,
+    "top5": [
+     "project-postmortem",
+     "furnace",
+     "fridge-recall",
+     "contract-renewal",
+     "fridge-repair"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 34.828582996851765,
+    "top5": [
+     "furnace",
+     "filler-314",
+     "filler-378",
+     "filler-410",
+     "filler-274"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 40.127166008460335,
+    "top5": [
+     "wedding",
+     "filler-028",
+     "eye-appt",
+     "filler-140",
+     "filler-412"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 39.54370800056495,
+    "top5": [
+     "dad-recipe",
+     "filler-386",
+     "filler-210",
+     "filler-018",
+     "filler-058"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 36.491165999905206,
+    "top5": [
+     "band-rehearsal",
+     "piano-tuner",
+     "filler-074",
+     "reject",
+     "filler-194"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 37.2733749973122,
+    "top5": [
+     "course-grade",
+     "interview",
+     "sister-loan",
+     "reject",
+     "eye-appt"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 37.44220799126197,
+    "top5": [
+     "cat-sitter",
+     "wedding",
+     "filler-202",
+     "filler-210",
+     "filler-002"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   }
+  ],
+  "Dense 1024": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 51.016207988141105,
+    "top5": [
+     "filler-076",
+     "dishwasher-order",
+     "guitar-order",
+     "filler-203",
+     "filler-315"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125,
+    "ndcg@10": 0.3154648767857287
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 43.86191700177733,
+    "top5": [
+     "flight-change",
+     "flight-lisbon",
+     "flight-denver",
+     "filler-260",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 77.26504100719467,
+    "top5": [
+     "pet-insurance",
+     "filler-260",
+     "filler-084",
+     "filler-251",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 48.93200000515208,
+    "top5": [
+     "filler-244",
+     "filler-228",
+     "filler-276",
+     "filler-340",
+     "filler-132"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.07142857142857142,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 47.40783300076146,
+    "top5": [
+     "guitar-order",
+     "filler-076",
+     "filler-243",
+     "filler-403",
+     "filler-427"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 55.275375008932315,
+    "top5": [
+     "water-heater",
+     "guitar-order",
+     "tax-missing-form",
+     "filler-179",
+     "filler-372"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 42.9564579972066,
+    "top5": [
+     "car-insurance",
+     "fridge-recall",
+     "contract-renewal",
+     "fridge-repair",
+     "filler-317"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 52.66945800394751,
+    "top5": [
+     "filler-339",
+     "filler-355",
+     "filler-435",
+     "filler-121",
+     "filler-267"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.07142857142857142,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 83.04820799094159,
+    "top5": [
+     "fridge-repair",
+     "fridge-order",
+     "fridge-recall",
+     "furnace",
+     "filler-250"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 73.86783399851993,
+    "top5": [
+     "cat-vaccine",
+     "filler-076",
+     "filler-100",
+     "filler-228",
+     "filler-372"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 58.124999995925464,
+    "top5": [
+     "eye-rx",
+     "eye-appt",
+     "filler-401",
+     "bloodwork",
+     "filler-138"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 60.86454199976288,
+    "top5": [
+     "property-tax",
+     "filler-258",
+     "filler-426",
+     "filler-304",
+     "filler-448"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 68.2862079993356,
+    "top5": [
+     "car-service",
+     "filler-418",
+     "filler-178",
+     "filler-168",
+     "filler-096"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 133.6492919945158,
+    "top5": [
+     "roof-quote",
+     "bloodwork",
+     "course-grade",
+     "filler-177",
+     "filler-412"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 209.97716700367164,
+    "top5": [
+     "offer",
+     "filler-270",
+     "filler-326",
+     "filler-390",
+     "filler-382"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 90.7049579982413,
+    "top5": [
+     "contract-renewal",
+     "filler-212",
+     "filler-324",
+     "reject",
+     "wedding"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 44.634542005951516,
+    "top5": [
+     "flight-lisbon",
+     "filler-447",
+     "filler-175",
+     "filler-191",
+     "filler-023"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.022222222222222223,
+    "ndcg@10": 0.27541155237618664
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 44.81770799611695,
+    "top5": [
+     "bloodwork",
+     "pet-insurance",
+     "eye-rx",
+     "dad-recipe",
+     "car-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 39.82400000677444,
+    "top5": [
+     "filler-130",
+     "filler-250",
+     "filler-154",
+     "filler-162",
+     "fridge-repair"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.2,
+    "ndcg@10": 0.3196311965446524
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 42.796042005647905,
+    "top5": [
+     "flight-change",
+     "flight-lisbon",
+     "filler-255",
+     "filler-247",
+     "filler-415"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 41.95437498856336,
+    "top5": [
+     "filler-386",
+     "filler-002",
+     "filler-210",
+     "filler-018",
+     "filler-202"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0625,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 39.56770899822004,
+    "top5": [
+     "tax-missing-form",
+     "filler-299",
+     "filler-099",
+     "filler-035",
+     "library-fine"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 37.512541995965876,
+    "top5": [
+     "filler-270",
+     "filler-382",
+     "filler-062",
+     "filler-118",
+     "reject"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.2,
+    "ndcg@10": 0.38685280723454163
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 35.30179201334249,
+    "top5": [
+     "filler-434",
+     "filler-338",
+     "filler-442",
+     "filler-354",
+     "filler-114"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125,
+    "ndcg@10": 0.26064801430716
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 36.302458989666775,
+    "top5": [
+     "sister-loan",
+     "tax-refund",
+     "offer",
+     "filler-059",
+     "filler-275"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714574
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 34.224458009703085,
+    "top5": [
+     "login-alert",
+     "breach",
+     "cat-sitter",
+     "reject",
+     "filler-213"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 34.9432499933755,
+    "top5": [
+     "piano-tuner",
+     "filler-410",
+     "filler-274",
+     "filler-098",
+     "filler-378"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 34.04599998611957,
+    "top5": [
+     "band-gig",
+     "band-rehearsal",
+     "wedding",
+     "interview",
+     "flight-change"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 34.41258400562219,
+    "top5": [
+     "refi-close",
+     "property-tax",
+     "offer",
+     "wedding",
+     "car-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 35.53204200579785,
+    "top5": [
+     "stream-price",
+     "car-insurance",
+     "property-tax",
+     "band-gig",
+     "dishwasher-order"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 38.17658399930224,
+    "top5": [
+     "dentist",
+     "cat-sitter",
+     "project-postmortem",
+     "piano-tuner",
+     "filler-180"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 34.031499992124736,
+    "top5": [
+     "sister-loan",
+     "cat-sitter",
+     "refi-close",
+     "moving-help",
+     "library-fine"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 37.206708002486266,
+    "top5": [
+     "fridge-recall",
+     "car-recall",
+     "breach",
+     "filler-066",
+     "filler-178"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 36.68462499626912,
+    "top5": [
+     "project-postmortem",
+     "band-rehearsal",
+     "breach",
+     "contract-renewal",
+     "furnace"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 38.14541699830443,
+    "top5": [
+     "furnace",
+     "fridge-repair",
+     "filler-250",
+     "filler-154",
+     "filler-162"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.8262346571285599
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 47.41070800810121,
+    "top5": [
+     "wedding",
+     "reject",
+     "moving-help",
+     "reference",
+     "interview"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 54.93600000045262,
+    "top5": [
+     "dad-recipe",
+     "filler-026",
+     "filler-034",
+     "filler-386",
+     "filler-018"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 53.10891699627973,
+    "top5": [
+     "band-rehearsal",
+     "piano-tuner",
+     "reject",
+     "filler-074",
+     "filler-298"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 47.9733749962179,
+    "top5": [
+     "course-grade",
+     "reject",
+     "piano-tuner",
+     "interview",
+     "reference"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 42.8357920027338,
+    "top5": [
+     "cat-sitter",
+     "wedding",
+     "filler-202",
+     "filler-210",
+     "filler-058"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   }
+  ],
+  "Hybrid RRF 1024": [
+   {
+    "id": "q01",
+    "type": "identifier",
+    "ms": 39.44829199463129,
+    "top5": [
+     "dishwasher-order",
+     "fridge-order",
+     "filler-076",
+     "guitar-order",
+     "filler-203"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714574
+   },
+   {
+    "id": "q02",
+    "type": "identifier",
+    "ms": 38.72820900869556,
+    "top5": [
+     "flight-lisbon",
+     "flight-change",
+     "flight-denver",
+     "filler-260",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q03",
+    "type": "identifier",
+    "ms": 37.57654200308025,
+    "top5": [
+     "pet-insurance",
+     "filler-260",
+     "filler-084",
+     "filler-251",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q04",
+    "type": "identifier",
+    "ms": 37.47749999456573,
+    "top5": [
+     "parking-ticket",
+     "filler-244",
+     "filler-228",
+     "filler-276",
+     "filler-340"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q05",
+    "type": "identifier",
+    "ms": 43.33916700852569,
+    "top5": [
+     "guitar-order",
+     "filler-076",
+     "filler-243",
+     "filler-403",
+     "filler-427"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q06",
+    "type": "identifier",
+    "ms": 50.05712500133086,
+    "top5": [
+     "water-heater",
+     "guitar-order",
+     "tax-missing-form",
+     "filler-179",
+     "filler-372"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q07",
+    "type": "identifier",
+    "ms": 48.941583998384885,
+    "top5": [
+     "car-insurance",
+     "filler-085",
+     "filler-005",
+     "filler-053",
+     "filler-141"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q08",
+    "type": "identifier",
+    "ms": 53.52549999952316,
+    "top5": [
+     "car-service",
+     "filler-339",
+     "filler-355",
+     "filler-435",
+     "filler-121"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q09",
+    "type": "keyword",
+    "ms": 54.21812500571832,
+    "top5": [
+     "fridge-repair",
+     "fridge-order",
+     "fridge-recall",
+     "band-gig",
+     "furnace"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q10",
+    "type": "keyword",
+    "ms": 74.11474999389611,
+    "top5": [
+     "cat-vaccine",
+     "filler-076",
+     "filler-100",
+     "filler-228",
+     "filler-372"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "ms": 57.209042002796195,
+    "top5": [
+     "eye-rx",
+     "eye-appt",
+     "filler-401",
+     "bloodwork",
+     "filler-138"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q12",
+    "type": "keyword",
+    "ms": 44.61445799097419,
+    "top5": [
+     "property-tax",
+     "filler-304",
+     "filler-200",
+     "filler-448",
+     "filler-328"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "ms": 47.795374994166195,
+    "top5": [
+     "car-service",
+     "filler-096",
+     "filler-168",
+     "filler-024",
+     "filler-418"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q14",
+    "type": "keyword",
+    "ms": 48.821332995430566,
+    "top5": [
+     "roof-quote",
+     "roof-leak",
+     "bloodwork",
+     "course-grade",
+     "filler-177"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q15",
+    "type": "keyword",
+    "ms": 62.4566250044154,
+    "top5": [
+     "offer",
+     "filler-062",
+     "filler-038",
+     "filler-022",
+     "filler-118"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "ms": 71.55383301142137,
+    "top5": [
+     "contract-renewal",
+     "project-postmortem",
+     "flight-change",
+     "filler-003",
+     "filler-053"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "ms": 53.366874999483116,
+    "top5": [
+     "filler-023",
+     "filler-047",
+     "filler-175",
+     "filler-007",
+     "filler-071"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.1,
+    "ndcg@10": 0.2388353776606868
+   },
+   {
+    "id": "q18",
+    "type": "keyword",
+    "ms": 45.65095900034066,
+    "top5": [
+     "bloodwork",
+     "pet-insurance",
+     "eye-rx",
+     "dad-recipe",
+     "car-insurance"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "ms": 44.62441700161435,
+    "top5": [
+     "fridge-order",
+     "roof-leak",
+     "filler-130",
+     "sister-loan",
+     "filler-250"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125,
+    "ndcg@10": 0.5360595666833466
+   },
+   {
+    "id": "q20",
+    "type": "paraphrase",
+    "ms": 135.98500000080094,
+    "top5": [
+     "flight-denver",
+     "filler-028",
+     "filler-020",
+     "filler-012",
+     "filler-004"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.05263157894736842,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "ms": 48.93270799948368,
+    "top5": [
+     "filler-002",
+     "filler-018",
+     "filler-386",
+     "filler-210",
+     "filler-058"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q22",
+    "type": "paraphrase",
+    "ms": 50.38862499350216,
+    "top5": [
+     "tax-missing-form",
+     "library-fine",
+     "filler-012",
+     "filler-036",
+     "filler-420"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "ms": 141.0765420005191,
+    "top5": [
+     "flight-change",
+     "project-postmortem",
+     "filler-012",
+     "reject",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25,
+    "ndcg@10": 0.4306765580733931
+   },
+   {
+    "id": "q24",
+    "type": "paraphrase",
+    "ms": 64.1803749895189,
+    "top5": [
+     "wedding",
+     "filler-067",
+     "filler-075",
+     "filler-083",
+     "filler-171"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.041666666666666664,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q25",
+    "type": "paraphrase",
+    "ms": 40.70374999719206,
+    "top5": [
+     "sister-loan",
+     "offer",
+     "library-fine",
+     "stream-price",
+     "filler-020"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.09090909090909091,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "ms": 36.888792004901916,
+    "top5": [
+     "sister-loan",
+     "reject",
+     "fridge-recall",
+     "offer",
+     "filler-217"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.16666666666666666,
+    "ndcg@10": 0.37721786152453934
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "ms": 50.92637499910779,
+    "top5": [
+     "filler-192",
+     "filler-361",
+     "filler-344",
+     "filler-098",
+     "filler-274"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.027777777777777776,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q28",
+    "type": "paraphrase",
+    "ms": 39.399916990078054,
+    "top5": [
+     "flight-change",
+     "reject",
+     "moving-help",
+     "gym-cancel",
+     "project-postmortem"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.16666666666666666,
+    "ndcg@10": 0.3562071871080222
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "ms": 47.91241699422244,
+    "top5": [
+     "refi-close",
+     "wedding",
+     "filler-016",
+     "filler-152",
+     "filler-184"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q30",
+    "type": "paraphrase",
+    "ms": 59.1254999890225,
+    "top5": [
+     "furnace",
+     "filler-061",
+     "filler-035",
+     "filler-085",
+     "car-insurance"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.022727272727272728,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "ms": 56.86499999137595,
+    "top5": [
+     "dentist",
+     "cat-sitter",
+     "project-postmortem",
+     "bloodwork",
+     "filler-036"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q32",
+    "type": "paraphrase",
+    "ms": 52.74420799105428,
+    "top5": [
+     "sister-loan",
+     "moving-help",
+     "filler-043",
+     "filler-147",
+     "filler-107"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q33",
+    "type": "conceptual",
+    "ms": 38.869958007126115,
+    "top5": [
+     "fridge-recall",
+     "car-recall",
+     "moving-help",
+     "filler-096",
+     "cat-sitter"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q34",
+    "type": "conceptual",
+    "ms": 39.29924999829382,
+    "top5": [
+     "contract-renewal",
+     "project-postmortem",
+     "band-rehearsal",
+     "flight-change",
+     "breach"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@10": 0.6309297535714574
+   },
+   {
+    "id": "q35",
+    "type": "conceptual",
+    "ms": 36.631374998250976,
+    "top5": [
+     "filler-154",
+     "filler-250",
+     "filler-162",
+     "filler-130",
+     "car-recall"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0
+   },
+   {
+    "id": "q36",
+    "type": "conceptual",
+    "ms": 40.932292002253234,
+    "top5": [
+     "wedding",
+     "moving-help",
+     "roof-leak",
+     "reject",
+     "reference"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q37",
+    "type": "conceptual",
+    "ms": 40.86900000402238,
+    "top5": [
+     "dad-recipe",
+     "sister-loan",
+     "filler-026",
+     "filler-034",
+     "filler-386"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q38",
+    "type": "conceptual",
+    "ms": 39.534041003207676,
+    "top5": [
+     "band-rehearsal",
+     "filler-012",
+     "filler-020",
+     "filler-092",
+     "filler-004"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   },
+   {
+    "id": "q39",
+    "type": "conceptual",
+    "ms": 37.40166699572001,
+    "top5": [
+     "sister-loan",
+     "reference",
+     "cat-sitter",
+     "bloodwork",
+     "moving-help"
+    ],
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.16666666666666666,
+    "ndcg@10": 0.3562071871080222
+   },
+   {
+    "id": "q40",
+    "type": "conceptual",
+    "ms": 39.6473330038134,
+    "top5": [
+     "cat-sitter",
+     "dentist",
+     "sister-loan",
+     "parking-ticket",
+     "wedding"
+    ],
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0
+   }
+  ]
+ }
+}

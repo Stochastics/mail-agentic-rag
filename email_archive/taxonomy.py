@@ -104,11 +104,13 @@ def propose_taxonomy(root, db, client, model, thinking, size, progress):
         ]
     categories = proposals[0]
     categories.setdefault("uncategorized", "Messages that need category review")
+    cost_usd = (round(usage["cost_usd"], 4) if "cost_usd" in usage
+                else estimated_cost(model, usage["input_tokens"], usage["output_tokens"]))
     report = {
         "created_at": now(), "model": model, "sample_size": len(sample),
         "sample_ids": [message_id for _, message_id in sample],
         "categories": categories,
-        "estimated_model_api_cost_usd": estimated_cost(model, usage["input_tokens"], usage["output_tokens"]),
+        "estimated_model_api_cost_usd": cost_usd,
     }
     atomic_write(proposal_path(root), (json_text(report) + "\n").encode())
     return report
